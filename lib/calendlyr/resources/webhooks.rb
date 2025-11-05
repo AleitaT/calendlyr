@@ -5,8 +5,9 @@ module Calendlyr
       Collection.from_response(response, type: Webhooks::Subscription, client: client)
     end
 
-    def create(url:, events:, organization:, scope:, **params)
+    def create(url:, events:, organization:, scope:, signing_key: nil, **params)
       body = params.merge(url: url, events: events, organization: organization, scope: scope)
+      body[:signing_key] = signing_key if signing_key.present?
       Webhooks::Subscription.new post_request("webhook_subscriptions", body: body).dig("resource").merge(client: client)
     end
 
